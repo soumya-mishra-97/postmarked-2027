@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Original postcard prints</title
+  ><style>
+    * {
+      margin: 0;
+    }
+    canvas {
+      display: block;
+    }</style
+  ><canvas width="900" height="600"></canvas>
+  <script>
+    // Original screen-print studies. Choose a plate with ?plate=build, voice, table or walk.
+    const c = document.querySelector("canvas").getContext("2d");
+    const ink = "#122f35",
+      cream = "#f8e9c8",
+      orange = "#d95836";
+    function rect(x, y, w, h, color) {
+      c.fillStyle = color;
+      c.fillRect(x, y, w, h);
+    }
+    function shape(points, color) {
+      c.fillStyle = color;
+      c.beginPath();
+      points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+      c.closePath();
+      c.fill();
+    }
+    function oval(x, y, rx, ry, color) {
+      c.fillStyle = color;
+      c.beginPath();
+      c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+      c.fill();
+    }
+    function line(points, color, width = 3) {
+      c.strokeStyle = color;
+      c.lineWidth = width;
+      c.beginPath();
+      points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+      c.stroke();
+    }
+    function label(s, x, y, size, color, font = "monospace") {
+      c.fillStyle = color;
+      c.font = size + "px " + font;
+      c.fillText(s, x, y);
+    }
+    function rounded(x, y, w, h, r, color) {
+      c.fillStyle = color;
+      c.beginPath();
+      c.roundRect(x, y, w, h, r);
+      c.fill();
+    }
+    function build() {
+      rect(0, 0, 900, 600, "#84a59b");
+      for (let i = -600; i < 1000; i += 33)
+        line(
+          [
+            [i, 600],
+            [i + 720, 0],
+          ],
+          "#91afa2",
+          2,
+        );
+      shape(
+        [
+          [0, 428],
+          [900, 365],
+          [900, 600],
+          [0, 600],
+        ],
+        "#487572",
+      );
+      oval(441, 501, 350, 34, "#355c58");
+      c.save();
+      c.translate(0, 10);
+      c.rotate(-0.045);
+      shape(
+        [
+          [530, 105],
+          [610, 74],
+          [634, 326],
+          [556, 363],
+        ],
+        "#a48857",
+      );
+      rounded(188, 81, 390, 287, 25, "#d1bd8e");
+      rounded(200, 89, 363, 245, 20, "#eee0ae");
+      rounded(222, 103, 318, 196, 24, "#998861");
+      rounded(232, 113, 297, 173, 21, ink);
+      label("review.queue", 257, 150, 19, "#98be97");
+      label("READY", 253, 211, 54, "#d8e3aa", "Georgia");
+      line(
+        [
+          [257, 234],
+          [464, 234],
+        ],
+        "#6a9181",
+        2,
+      );
+      label("1 / 1 checked", 257, 259, 15, "#aac5a4");
+      oval(525, 314, 6, 6, "#4a8069");
+      rect(264, 357, 230, 29, "#a08e6f");
+      shape(
+        [
+          [189, 380],
+          [558, 380],
+          [630, 429],
+          [136, 429],
+        ],
+        "#e1cb99",
+      );
+      shape(
+        [
+          [136, 429],
+          [630, 429],
+          [627, 455],
+          [136, 455],
+        ],
+        "#b09971",
+      );
+      for (let j = 0; j < 3; j++)
+        for (let i = 0; i < 14; i++)
+          rect(197 + i * 25 - j * 8, 388 + j * 12, 18, 6, "#917a55");
+      c.restore();
+      label("BUILD LOG   /   01", 42, 56, 20, ink);
+      label("RELEASE COPY", 650, 548, 19, cream);
+    }
+    function voice() {
+      rect(0, 0, 900, 600, "#253f58");
+      for (let x = 0; x < 900; x += 20)
+        for (let y = 0; y < 600; y += 20) oval(x, y, 1.4, 1.4, "#496077");
+      oval(741, 318, 254, 254, "#e9b95f");
+      oval(741, 318, 207, 207, "#e8a64f");
+      c.save();
+      c.translate(625, 285);
+      c.rotate(0.2);
+      rounded(-57, -152, 114, 215, 54, "#152d39");
+      for (let y = -120; y < 31; y += 13) {
+        let k = y < -90 ? 36 : 47;
+        line(
+          [
+            [-k, y],
+            [k, y],
+          ],
+          "#82928b",
+          4,
+        );
+      }
+      c.strokeStyle = "#173441";
+      c.lineWidth = 15;
+      c.beginPath();
+      c.arc(0, 8, 83, 0, Math.PI);
+      c.stroke();
+      line(
+        [
+          [-83, -37],
+          [-83, 12],
+        ],
+        "#173441",
+        15,
+      );
+      line(
+        [
+          [83, -37],
+          [83, 12],
+        ],
+        "#173441",
+        15,
+      );
+      line(
+        [
+          [0, 95],
+          [0, 230],
+        ],
+        "#173441",
+        19,
+      );
+      oval(0, 232, 74, 10, "#173441");
+      c.restore();
+      label("MEETUP PROGRAM", 43, 66, 20, cream);
+      label("Sound", 48, 246, 109, cream, "Georgia");
+      label("check.", 48, 350, 109, cream, "Georgia");
+      line(
+        [
+          [48, 408],
+          [367, 408],
+        ],
+        "#c4b387",
+        2,
+      );
+      label("ONE MIC  /  TEN MINUTES", 48, 456, 17, cream);
+      label("18:00", 48, 540, 23, "#f5c46b");
+    }
+    function table() {
+      rect(0, 0, 900, 600, "#d99169");
+      for (let x = 0; x < 900; x += 78) rect(x, 0, 31, 600, "#c87855");
+      for (let y = 0; y < 600; y += 78) {
+        c.globalAlpha = 0.58;
+        rect(0, y, 900, 29, "#e9b38a");
+        c.globalAlpha = 1;
+      }
+      c.save();
+      c.translate(429, 319);
+      c.rotate(-0.14);
+      rect(-242, -206, 485, 416, "#b9694f");
+      rect(-248, -217, 485, 416, "#f3deae");
+      for (let j = -118; j < 157; j += 39)
+        line(
+          [
+            [-201, j],
+            [189, j],
+          ],
+          "#ceb391",
+          2,
+        );
+      label("Sunday poha", -200, -141, 47, "#704839", "Georgia");
+      label("for four", -193, -79, 32, "#95563c", "Georgia");
+      label("curry leaves", -192, 2, 30, "#664639", "Georgia");
+      label("lemon", -192, 48, 30, "#664639", "Georgia");
+      label("a fistful of peanuts", -192, 94, 27, "#664639", "Georgia");
+      c.restore();
+      function cup(x, y, r) {
+        oval(x + 9, y + 15, r + 20, r + 20, "#a36145");
+        oval(x, y, r + 22, r + 22, "#476d61");
+        oval(x, y, r + 13, r + 13, "#b4c2a3");
+        oval(x + r - 1, y - 3, 21, 19, "#375b53");
+        oval(x + r + 1, y - 3, 12, 11, "#b7c1a4");
+        oval(x, y, r, r, "#f6e6bc");
+        oval(x, y, r - 7, r - 7, "#ac663f");
+        oval(x - 9, y - 9, r * 0.69, r * 0.68, "#b47748");
+      }
+      cup(724, 133, 78);
+      cup(98, 467, 62);
+      oval(702, 469, 80, 78, "#816a42");
+      oval(695, 461, 81, 79, "#e4c85e");
+      oval(695, 461, 68, 67, "#fcdfa0");
+      for (let k = 0; k < 9; k++) {
+        let a = k * 0.698;
+        line(
+          [
+            [695, 461],
+            [695 + 63 * Math.cos(a), 461 + 63 * Math.sin(a)],
+          ],
+          "#d4a952",
+          3,
+        );
+      }
+    }
+    function walk() {
+      rect(0, 0, 900, 600, "#a7b58a");
+      c.save();
+      c.translate(616, 240);
+      for (let k = 1; k < 38; k++) {
+        const p = [];
+        for (let i = 0; i <= 240; i++) {
+          let a = (i * Math.PI) / 120;
+          let s =
+            k *
+            15 *
+            (1 +
+              0.09 * Math.cos(3 * a + 0.4) +
+              0.065 * Math.sin(6 * a + k / 15));
+          p.push([s * Math.cos(a) * 1.28, s * Math.sin(a)]);
+        }
+        line(p, k % 5 ? "#899b75" : "#738c6b", k % 5 ? 1.4 : 2.6);
+      }
+      c.restore();
+      line(
+        [
+          [-30, 535],
+          [118, 488],
+          [260, 493],
+          [341, 429],
+          [470, 392],
+          [529, 280],
+          [650, 242],
+          [766, 174],
+          [930, 154],
+        ],
+        "#e2e2b5",
+        17,
+      );
+      const route = [
+        [177, 406],
+        [258, 358],
+        [328, 367],
+        [384, 330],
+        [425, 341],
+        [497, 307],
+        [527, 253],
+        [597, 225],
+        [655, 203],
+        [682, 148],
+        [743, 128],
+      ];
+      line(route, cream, 15);
+      line(route, orange, 7);
+      for (const [x, y] of [route[0], route.at(-1)]) {
+        oval(x, y, 12, 12, cream);
+        oval(x, y, 7, 7, orange);
+      }
+      label("RIDGE WALK", 40, 55, 19, ink);
+      label("06:40", 38, 149, 79, ink, "Georgia");
+      label("FIELD MAP", 40, 186, 18, ink);
+      line(
+        [
+          [676, 533],
+          [843, 533],
+        ],
+        ink,
+        3,
+      );
+      label("0", 676, 558, 14, ink);
+      label("1 KM", 801, 558, 14, ink);
+    }
+    const plates = { build, voice, table, walk };
+    (plates[new URLSearchParams(location.search).get("plate")] || build)();
+    let seed = 27;
+    function rand() {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    const pixels = c.getImageData(0, 0, 900, 600);
+    for (let i = 0; i < pixels.data.length; i += 4) {
+      const n = (rand() - 0.5) * 18;
+      for (let j = 0; j < 3; j++) pixels.data[i + j] += n;
+    }
+    c.putImageData(pixels, 0, 0);
+  </script>
+</html>

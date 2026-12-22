@@ -1,0 +1,52 @@
+[
+  {
+    "id": "rail",
+    "theme": "Travel",
+    "title": "The window seat",
+    "place": "Western Ghats",
+    "date": "2027-12-12",
+    "note": "Somewhere after the second tunnel, I put my phone away. The hills kept folding into each other. I’d booked the slow train on purpose.",
+    "step": "In January, pick a rail route through the Ghats and pencil one free weekend into my calendar.",
+    "alt": "A vermilion passenger train crosses a stone viaduct in the green Western Ghats."
+  },
+  {
+    "id": "build",
+    "theme": "AI craft",
+    "title": "The first real user",
+    "place": "My workbench",
+    "date": "2027-04-09",
+    "note": "A teammate opened my document-review tool, checked the source behind an answer, and finished the job without calling me. That was my favourite part of launch day.",
+    "step": "In January, sit beside one person doing a repetitive task. Sketch a one-screen prototype around the part they find hardest.",
+    "alt": "A mint and ochre print of a desktop computer showing a completed review."
+  },
+  {
+    "id": "voice",
+    "theme": "Communication",
+    "title": "Ten minutes on stage",
+    "place": "A Pune meetup",
+    "date": "2027-06-19",
+    "note": "I set my notes on the lectern and let the room go quiet. Ten minutes later, someone in the second row asked how I’d built it. We ended up drawing the answer together.",
+    "step": "In January, record a two-minute explanation of one design decision. Listen back once and try it again more slowly.",
+    "alt": "A navy and golden meetup program with a vintage microphone and the words Sound check."
+  },
+  {
+    "id": "table",
+    "theme": "Family",
+    "title": "Breakfast for four",
+    "place": "Around our table",
+    "date": "2027-08-15",
+    "note": "Four plates of poha, extra lemon, and tea going cold while the same old story made us laugh again. For once, nobody was checking the time.",
+    "step": "In January, choose a Sunday with the family. Buy the ingredients the night before and leave the morning free.",
+    "alt": "A handwritten poha recipe between two cups of chai and a cut lemon on a checked tablecloth."
+  },
+  {
+    "id": "walk",
+    "theme": "Wellbeing",
+    "title": "Before the city wakes",
+    "place": "A familiar ridge",
+    "date": "2027-10-03",
+    "note": "My shoes were already by the door. By the time the city woke up, I’d walked the ridge and seen the first light catch the grass. It finally felt like my usual Sunday.",
+    "step": "In January, lay out my shoes on Saturday evening and take one short, comfortable Sunday walk.",
+    "alt": "A sage-green contour map with a rust-coloured walking route between two points."
+  }
+]

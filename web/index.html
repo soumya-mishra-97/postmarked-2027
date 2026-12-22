@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Postmarked, 2027 · A vision board</title>
+    <style>
+      @@CSS@@
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar-inner">
+        <a class="brand" href="#top"
+          ><span class="brand-icon" aria-hidden="true">✉</span> Postmarked<span
+            class="brand-dot"
+            >.</span
+          ></a
+        >
+        <div class="actions">
+          <button id="edit" class="plain">
+            <span aria-hidden="true">✎</span> Edit board</button
+          ><button id="export" class="dark">
+            <span aria-hidden="true">↓</span> Save HTML
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="top">
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="dot"></span> PERSONAL VISION BOARD</p>
+          <h1>Postmarked, <em>2027</em></h1>
+          <p class="subtitle">Five postcards from a year I want to live.</p>
+        </div>
+        <div class="postmark" aria-hidden="true">
+          <div class="roundmark">
+            <span>FUTURE MAIL</span><b>2027</b><span>✦ AIR POST ✦</span>
+          </div>
+          <div class="waves">∿∿∿<br />∿∿∿<br />∿∿∿</div>
+        </div>
+      </section>
+      <section class="featured" aria-label="Featured postcard">
+        <figure class="print">
+          <img id="hero-img" width="900" height="600" alt="" />
+          <figcaption>
+            <span id="print-place"></span><span>POSTCARD SERIES • 2027</span>
+          </figcaption>
+        </figure>
+        <article class="letter">
+          <div class="letter-top">
+            <span class="eyebrow" id="card-no"></span
+            ><span class="stamp" aria-hidden="true">✦</span>
+          </div>
+          <p class="kicker" id="theme"></p>
+          <h2 id="headline" tabindex="-1"></h2>
+          <p class="dateline" id="dateline"></p>
+          <div class="message">
+            <span id="salute">Dear present me,</span>
+            <p id="note"></p>
+          </div>
+          <div class="letter-bottom">
+            <button class="step" id="flip"></button>
+            <div class="arrows">
+              <button id="prev" aria-label="Previous postcard">←</button
+              ><button id="next" aria-label="Next postcard">→</button>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="collection" aria-labelledby="collection-title">
+        <div class="sectionhead">
+          <h2 id="collection-title">The collection</h2>
+          <span class="smallmono">SELECT OR DRAG TO REORDER</span>
+        </div>
+        <div id="gallery"></div>
+      </section>
+    </main>
+    <footer>
+      <span>POSTMARKED <b>✦</b> 2027</span
+      ><span>Personal postcard collection</span>
+    </footer>
+    <dialog id="editor" aria-labelledby="editor-title">
+      <form method="dialog" id="form">
+        <div class="modal-head">
+          <h2 id="editor-title">Edit board</h2>
+          <button
+            class="close"
+            type="button"
+            id="cancel"
+            aria-label="Close editor"
+          >
+            ×
+          </button>
+        </div>
+        <label>Postcard<select id="choice"></select></label>
+        <div class="columns">
+          <label>Theme<input id="f-theme" required maxlength="24" /></label
+          ><label
+            >Date<input
+              type="date"
+              id="f-date"
+              min="2027-01-01"
+              max="2027-12-31"
+              required
+          /></label>
+        </div>
+        <label>Title<input id="f-title" required maxlength="55" /></label
+        ><label>Place<input id="f-place" required maxlength="44" /></label>
+        <label
+          >Postcard message<textarea
+            id="f-note"
+            required
+            maxlength="400"
+            rows="3"
+          ></textarea></label
+        ><label
+          >First step<textarea
+            id="f-step"
+            required
+            maxlength="260"
+            rows="2"
+          ></textarea>
+        </label>
+        <div class="columns">
+          <label>Position<select id="position"></select></label
+          ><label
+            >Replace image<input
+              type="file"
+              id="photo"
+              accept="image/jpeg,image/png,image/webp"
+          /></label>
+        </div>
+        <label
+          >Image description<input id="f-alt" required maxlength="200"
+        /></label>
+        <details>
+          <summary>Brainstorm with ChatGPT</summary>
+          <p>
+            Copy this prompt into a free ChatGPT chat. Bring a favourite line
+            back to your postcard.
+          </p>
+          <textarea
+            id="prompt"
+            readonly
+            rows="4"
+            aria-label="Prompt for ChatGPT"
+          ></textarea
+          ><button type="button" id="copy">Copy prompt</button>
+        </details>
+        <p id="feedback" role="status"></p>
+        <div class="modal-foot">
+          <button type="button" id="discard">Cancel</button
+          ><button class="dark" type="submit" id="apply">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <noscript>Enable JavaScript to open and edit the postcards.</noscript>
+    <script type="application/json" id="board-data">
+      @@DATA@@
+    </script>
+    <script>
+      @@JS@@
+    </script>
+  </body>
+</html>
